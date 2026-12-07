@@ -4,12 +4,11 @@ import { Bell, BellOff, Send, Share } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { useBrowserValue } from "@/hooks/use-browser-value";
-import { pushSupport, readBrowserTraits, vapidKeyToBytes, type PushSupport } from "@/lib/pwa/push-client";
-import { isThisDeviceSubscribed, removePushSubscription, savePushSubscription, sendTestPush } from "@/server/actions/push";
+import { enablePushOnThisDevice, rememberPushChoice, VAPID_PUBLIC_KEY } from "@/lib/pwa/enable-push";
+import { pushSupport, readBrowserTraits, type PushSupport } from "@/lib/pwa/push-client";
+import { isThisDeviceSubscribed, removePushSubscription, sendTestPush } from "@/server/actions/push";
 
 type DeviceState = "checking" | "no-worker" | "blocked" | "off" | "on";
-
-const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
 let cachedSupport: PushSupport | undefined;
 function readSupport(): PushSupport {
@@ -49,26 +48,13 @@ export function PushSettings() {
 
   function turnOn() {
     startTransition(async () => {
-      try {
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") {
-          setState(permission === "denied" ? "blocked" : "off");
-          return;
-        }
-        const registration = await navigator.serviceWorker.ready;
-        const subscription =
-          (await registration.pushManager.getSubscription()) ??
-          (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyToBytes(VAPID_PUBLIC_KEY) }));
-        const result = await savePushSubscription(subscription.toJSON());
-        if (!result.ok) {
-          toast.error(result.error);
-          return;
-        }
+      const result = await enablePushOnThisDevice(true);
+      if (result.ok) {
         setState("on");
         toast("Notifications are on for this device.");
-      } catch {
-        toast.error("We couldn’t turn notifications on. Check your connection and try again.");
-      }
+      } else if (result.reason === "denied") setState("blocked");
+      else if (result.reason === "dismissed") setState("off");
+      else toast.error(result.message ?? "We couldn’t turn notifications on. Check your connection and try again.");
     });
   }
 
@@ -84,6 +70,7 @@ export function PushSettings() {
           }
           await subscription.unsubscribe();
         }
+        rememberPushChoice(false);
         setState("off");
         toast("Notifications are off for this device.");
       } catch {

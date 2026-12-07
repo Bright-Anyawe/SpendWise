@@ -1,5 +1,5 @@
 import { PAYMENT_METHOD_LABELS } from "@/config/payment-methods";
-import type { ExpenseWithCategory } from "@/lib/types/database";
+import type { ExpenseWithCategory, IncomeEntry } from "@/lib/types/database";
 
 const HEADER = ["Date", "Time", "Amount", "Currency", "Category", "Payment method", "Note"];
 
@@ -24,6 +24,17 @@ export function toCsv(rows: ExpenseWithCategory[], currency: string): string {
         cell(r.note ?? ""),
       ].join(","),
     );
+  }
+  return `﻿${lines.join("\r\n")}\r\n`;
+}
+
+const INCOME_HEADER = ["Date received", "Amount", "Currency", "Who gave it", "What it was for", "Note"];
+
+/** CSV of money received, same format as the expenses export. */
+export function incomeToCsv(rows: IncomeEntry[], currency: string): string {
+  const lines = [INCOME_HEADER.join(",")];
+  for (const r of rows) {
+    lines.push([r.received_on, r.amount.toFixed(2), currency, cell(r.source), cell(r.purpose ?? ""), cell(r.note ?? "")].join(","));
   }
   return `﻿${lines.join("\r\n")}\r\n`;
 }

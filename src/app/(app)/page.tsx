@@ -9,6 +9,7 @@ import { SectionCard } from "@/components/common/section-card";
 import { TodayEmptyActions } from "@/components/dashboard/today-actions";
 import { CategoryBars } from "@/components/expenses/category-bars";
 import { ExpenseList } from "@/components/expenses/expense-list";
+import { MoneyReceivedLink } from "@/components/income/money-received-link";
 import { BellLink, NotificationBell } from "@/components/notifications/notification-bell";
 import { dayLabel, greeting, longDate, timeInTimeZone } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
@@ -175,6 +176,10 @@ async function Dashboard() {
         <PeriodTile title="This week" total={money(week.current_total)} compare={weekCompare} />
         <PeriodTile title="This month" total={money(month.current_total)} compare={monthCompare} />
       </div>
+
+      <Suspense fallback={<div aria-hidden="true" className="h-[70px] animate-pulse rounded-xl bg-muted" />}>
+        <MoneyReceivedLink today={today} currency={profile.currency} />
+      </Suspense>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {data.todaysExpenses.length > 0 ? (

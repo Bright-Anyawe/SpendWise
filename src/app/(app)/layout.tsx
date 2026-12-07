@@ -1,4 +1,5 @@
 import { type ReactNode, Suspense } from "react";
+import { NotificationPopups } from "@/components/notifications/notification-popups";
 import { SyncStatus } from "@/components/pwa/sync-status";
 import { UrlActions } from "@/components/pwa/url-actions";
 import { QuickAddLoader } from "@/components/quick-add/quick-add-loader";
@@ -15,6 +16,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <Sidebar />
         <div className="min-w-0 flex-1 pb-28 md:pb-0">
           <SyncStatus />
+          <NotificationPopups />
           {children}
         </div>
       </div>

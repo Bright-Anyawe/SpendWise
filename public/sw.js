@@ -81,14 +81,19 @@ self.addEventListener("push", (event) => {
     data = { title: "SpendWise Auto", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "SpendWise Auto", {
-      body: data.body || "",
-      icon: "/icons/icon-192",
-      badge: "/icons/badge-96",
-      tag: data.tag,
-      data: { url: data.url || "/" },
-      actions: Array.isArray(data.actions) ? data.actions : [],
-    }),
+    (async () => {
+      await self.registration.showNotification(data.title || "SpendWise Auto", {
+        body: data.body || "",
+        icon: "/icons/icon-192",
+        badge: "/icons/badge-96",
+        tag: data.tag,
+        data: { url: data.url || "/" },
+        actions: Array.isArray(data.actions) ? data.actions : [],
+      });
+      // Open pages pop up new notifications too; this tells them the device already showed this one.
+      const windows = await self.clients.matchAll({ type: "window" });
+      for (const client of windows) client.postMessage({ type: "push-shown", tag: data.tag });
+    })(),
   );
 });
 

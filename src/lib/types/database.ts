@@ -126,3 +126,16 @@ export interface BudgetStatus {
   /** The budget's usual amount; `amount` is this period's own amount when one was set. */
   default_amount: number;
 }
+
+/** Money someone was given (public.income): transport money, project payments and the like. */
+export interface IncomeEntry {
+  id: string;
+  user_id: string;
+  amount: number;
+  source: string;
+  purpose: string | null;
+  note: string | null;
+  received_on: string;
+  created_at: string;
+  updated_at: string;
+}

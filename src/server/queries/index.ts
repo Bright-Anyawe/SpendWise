@@ -1,12 +1,13 @@
 import "server-only";
 import { cache } from "react";
-import type { BudgetStatus, Category, ExpenseWithCategory } from "@/lib/types/database";
+import type { BudgetStatus, Category, ExpenseWithCategory, IncomeEntry } from "@/lib/types/database";
 import { expenseFiltersSchema } from "@/schemas/expense";
 import { asCurrentUser } from "../auth";
 import { budgetStatus } from "../data/budgets";
 import { listCategories } from "../data/categories";
 import { type DashboardData, dashboardData } from "../data/dashboard";
 import { type ReportData, type ReportPeriod, reportData } from "../data/reports";
+import { type IncomeFilters, type IncomeTotals, incomeSuggestions, incomeTotals, listIncome } from "../data/income";
 import { type InboxNotification, listNotifications, unreadNotificationCount } from "../data/notifications";
 import { getNotificationPreferences as getNotificationPreferencesData, type NotificationPreferences } from "../data/settings";
 import { listExpenses as listExpensesData, quickAddOptions, summarizeExpenses as summarizeExpensesData } from "../data/expenses";
@@ -56,4 +57,30 @@ export function listExpenses(filters: unknown = {}, pageSize?: number): Promise<
 export function summarizeExpenses(filters: unknown = {}): Promise<{ count: number; total: number }> {
   const parsed = expenseFiltersSchema.parse(filters);
   return asCurrentUser((db) => summarizeExpensesData(db, parsed));
+}
+
+export interface IncomePageData {
+  entries: IncomeEntry[];
+  totals: IncomeTotals;
+  /** Everything received in `year`, for context. */
+  yearTotal: number;
+  allTimeTotal: number;
+  suggestions: { sources: string[]; purposes: string[] };
+}
+
+/** Money received matching `filters`, with totals, plus the year's and all-time totals. */
+export function getIncomePage(filters: IncomeFilters, year: string): Promise<IncomePageData> {
+  return asCurrentUser(async (db) => {
+    const entries = await listIncome(db, filters);
+    const totals = await incomeTotals(db, filters);
+    const yearTotals = await incomeTotals(db, { from: `${year}-01-01`, to: `${year}-12-31` });
+    const allTime = await incomeTotals(db);
+    const suggestions = await incomeSuggestions(db);
+    return { entries, totals, yearTotal: yearTotals.total, allTimeTotal: allTime.total, suggestions };
+  });
+}
+
+/** Total received in a date range (for the Home page). */
+export function getIncomeTotal(from: string, to: string): Promise<number> {
+  return asCurrentUser(async (db) => (await incomeTotals(db, { from, to })).total);
 }

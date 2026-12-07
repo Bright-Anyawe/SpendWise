@@ -1,4 +1,4 @@
-import { ChartColumn, House, List, type LucideIcon, Settings, Wallet } from "lucide-react";
+import { ChartColumn, HandCoins, House, List, type LucideIcon, Settings, Wallet } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/transactions", label: "Transactions", icon: List },
   { href: "/budgets", label: "Budgets", icon: Wallet },
   { href: "/reports", label: "Reports", icon: ChartColumn },
+  { href: "/income", label: "Money received", icon: HandCoins },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

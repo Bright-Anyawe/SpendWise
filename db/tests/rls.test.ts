@@ -18,6 +18,7 @@ const OWNED_TABLES = [
   "notification_preferences",
   "push_subscriptions",
   "notifications",
+  "income",
 ] as const;
 
 beforeAll(async () => {
@@ -41,6 +42,7 @@ beforeAll(async () => {
     [budget.rows[0].id, alice],
   );
   await db.pg.query("insert into public.no_spend_days (user_id, day) values ($1, '2026-11-18')", [alice]);
+  await db.pg.query("insert into public.income (user_id, amount, source, received_on) values ($1, 50, 'Ridge School', '2026-11-18')", [alice]);
   await db.pg.query(
     "insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, 'https://push.example.com/a', 'k', 'a')",
     [alice],
