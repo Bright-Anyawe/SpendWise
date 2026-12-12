@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: BRAND.name, template: `%s · ${BRAND.name}` },
   description: BRAND.tagline,
   applicationName: BRAND.name,
-  appleWebApp: { capable: true, title: "SpendWise", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Automated SpendWise", statusBarStyle: "default" },
   icons: {
     icon: [{ url: "/icons/icon-192", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/icons/apple-touch", sizes: "180x180", type: "image/png" }],

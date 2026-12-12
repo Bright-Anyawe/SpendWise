@@ -1,10 +1,10 @@
-/* SpendWise Auto service worker.
+/* Automated SpendWise service worker.
  * - Caches static assets (cache-first) and pages you've visited (network-first), with an offline page.
  * - Shows push notifications and opens the right screen when one is tapped.
  * - Background Sync: sends expenses saved while offline (IndexedDB queue shared with the app).
  * Bump VERSION when this file's caching changes.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `spendwise-static-${VERSION}`;
 const PAGES_CACHE = `spendwise-pages-${VERSION}`;
 const OFFLINE_URL = "/offline";
@@ -78,11 +78,11 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "SpendWise Auto", body: event.data ? event.data.text() : "" };
+    data = { title: "Automated SpendWise", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
     (async () => {
-      await self.registration.showNotification(data.title || "SpendWise Auto", {
+      await self.registration.showNotification(data.title || "Automated SpendWise", {
         body: data.body || "",
         icon: "/icons/icon-192",
         badge: "/icons/badge-96",

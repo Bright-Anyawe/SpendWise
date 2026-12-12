@@ -9,7 +9,7 @@ export function BrandMark() {
         <circle cx="16" cy="16" r="11" fill="none" stroke="var(--mint-400)" strokeWidth="2" />
         <path d="M11 16.5l3.2 3.2L21 13" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-[19px] leading-6 font-bold tracking-[-0.02em] text-primary">{BRAND.name}</span>
+      <span className="min-w-0 text-[17px] leading-5 font-bold tracking-[-0.02em] text-primary">{BRAND.name}</span>
     </div>
   );
 }

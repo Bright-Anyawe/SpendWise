@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import manifest from "./manifest";
 
 describe("web app manifest", () => {
-  it("makes the app installable as SpendWise Auto", () => {
+  it("makes the app installable as Automated SpendWise", () => {
     const m = manifest();
     expect(m).toMatchObject({
-      name: "SpendWise Auto",
-      short_name: "SpendWise",
+      name: "Automated SpendWise",
+      short_name: "Automated SpendWise",
       start_url: "/",
       display: "standalone",
       theme_color: "#065f46",

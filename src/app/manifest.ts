@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { BRAND } from "@/config/brand";
 
-/** Web app manifest: lets people install SpendWise Auto to their home screen. */
+/** Web app manifest: lets people install Automated SpendWise to their home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND.name,
-    short_name: "SpendWise",
+    short_name: "Automated SpendWise",
     description: BRAND.tagline,
     start_url: "/",
     scope: "/",
